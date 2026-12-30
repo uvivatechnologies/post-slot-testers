@@ -1,0 +1,15 @@
+name: Check access to the app repos
+# Quick check (Linux, seconds) that SOURCE_REPO_TOKEN can download the simulator apps. Prints no secrets.
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Token present
+        env: { T: "${{ secrets.SOURCE_REPO_TOKEN }}" }
+        run: if [ -n "$T" ]; then echo "SOURCE_REPO_TOKEN is set (${#T} characters)"; else echo "::error::SOURCE_REPO_TOKEN is empty or missing"; fi
+      - name: Post simulator release
+        env: { GH_TOKEN: "${{ secrets.SOURCE_REPO_TOKEN }}" }
+        run: |
+          gh release view simulator -R uvivatechnologies/post-mail-app --json assets -q '.assets[].name' || true
+          gh release download simulator -R uvivatechnologies/post-mail-app -p 'Post simulator.zip' -O post.zip --clobber && ls -la post.zip && unzip -l post.zip | tail -3
