@@ -126,6 +126,15 @@
     "device": {"simulator": "iPhone 16", "ios": 18, "text_size": "medium", "theme": "dark"}
   },
   {
+    "id": "daan",
+    "platform": "ios",
+    "profile": "Project manager, 38, reads Dutch, brand-new iPhone 18 Pro, notices anything that looks unfinished.",
+    "goal": "Use the app for a morning's mail and judge whether it feels made for the newest iPhone.",
+    "locale": "nl-NL",
+    "geo": [52.3676, 4.9041],
+    "device": {"simulator": "iPhone 18 Pro", "ios": 27, "text_size": "large", "theme": "light", "runner": "xcode-27"}
+  },
+  {
     "id": "amira",
     "platform": "ios",
     "profile": "Product manager, 31, reads Arabic, expects a mirrored right-to-left layout.",

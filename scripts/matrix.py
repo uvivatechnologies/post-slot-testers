@@ -57,6 +57,8 @@ for pid in wanted:
                     "reduce_motion": "true" if d.get("reduce_motion") else "false"})
     elif platform == "ios":
         row.update({"simulator": d.get("simulator", "iPhone 16"), "ios": str(d.get("ios", "18")),
+                    # Newer iPhones need a newer Xcode than macos-15 has: the persona names the runner.
+                    "runner": d.get("runner", "macos-15"),
                     "text_size": d.get("text_size", "large"),
                     "reduce_motion": "true" if d.get("reduce_motion") else "false"})
     else:
