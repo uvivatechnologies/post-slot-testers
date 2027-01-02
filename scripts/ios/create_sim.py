@@ -37,8 +37,17 @@ def select_simulator(data, wanted, major):
         model = wanted
     else:
         family = "iPad" if wanted.startswith("iPad") else "iPhone"
-        candidates = [n for n in types if n.startswith(family)] or list(types)
-        model = candidates[-1]
+        # Never fall back to a foldable (2 Jan: "iPhone 18 Pro" was missing on the xcode-27 runner and the
+        # last iPhone in the list was the iPhone Duo, where screenshots fail), unless one was asked for.
+        foldable = ("Duo", "Fold", "Flip")
+        plain = [n for n in types if n.startswith(family)
+                 and not any(f in n and f not in wanted for f in foldable)]
+        candidates = plain or [n for n in types if n.startswith(family)] or list(types)
+        # Prefer the same kind (Pro / Pro Max / Plus / plain), then the newest generation.
+        kind = re.sub(r"^[A-Za-z]+ \d+\s*", "", wanted).strip()
+        same = [n for n in candidates if re.sub(r"^[A-Za-z]+ \d+\s*", "", n).strip() == kind]
+        gen = lambda n: [int(x) for x in re.findall(r"\d+", n)] or [0]
+        model = sorted(same or candidates, key=gen)[-1]
     return model, types[model], rt
 
 
