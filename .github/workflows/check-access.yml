@@ -13,3 +13,8 @@ jobs:
         run: |
           gh release view simulator -R uvivatechnologies/post-mail-app --json assets -q '.assets[].name' || true
           gh release download simulator -R uvivatechnologies/post-mail-app -p 'Post simulator.zip' -O post.zip --clobber && ls -la post.zip && unzip -l post.zip | tail -3
+      - name: Slot simulator release
+        env: { GH_TOKEN: "${{ secrets.SOURCE_REPO_TOKEN }}" }
+        run: |
+          gh release view simulator -R uvivatechnologies/slot-calendar-app --json assets -q '.assets[].name' || true
+          gh release download simulator -R uvivatechnologies/slot-calendar-app -p 'Slot*simulator.zip' -O slot.zip --clobber && ls -la slot.zip && unzip -l slot.zip | tail -3
